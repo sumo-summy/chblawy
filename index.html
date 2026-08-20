@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16192f" />
+  <meta name="description" content="《雾起南山时》——重庆邮电大学学业互助中心策划部主题静态 Galgame 原型" />
+  <title>雾起南山时 · 策划部恋爱物语</title>
+    <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+
+<body>
+  <main id="app" class="app" aria-live="polite">
+    <section id="titleScreen" class="title-screen screen is-active">
+      <div class="title-fog fog-one"></div>
+      <div class="title-fog fog-two"></div>
+      <div class="title-mountains" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="title-copy">
+        <p class="eyebrow">CQUPT · PLANNING DEPARTMENT STORY</p>
+        <h1><span>雾起</span>南山时</h1>
+        <p class="subtitle">学业互助中心策划部恋爱物语</p>
+        <p class="title-quote">“雾很大的时候，我们刚好愿意并肩走一段路。”</p>
+        <div class="title-actions">
+          <button id="newGameBtn" class="button button-primary">开始故事</button>
+          <button id="continueBtn" class="button button-glass" disabled>继续游戏</button>
+        </div>
+      </div>
+      <div class="title-corner">16 条可攻略支线</div>
+    </section>
+
+    <section id="nameScreen" class="name-screen screen" aria-labelledby="nameTitle">
+      <div class="name-card glass-card">
+        <button class="icon-button name-back" data-action="title" aria-label="返回标题">←</button>
+        <p class="eyebrow">PLAYER PROFILE</p>
+        <h2 id="nameTitle">在故事开始前……</h2>
+        <p>策划部的报名表上，需要留下你的名字。</p>
+        <label for="playerName">你的姓名</label>
+        <div class="name-input-wrap">
+          <input id="playerName" maxlength="8" placeholder="例如：林舟" autocomplete="off" />
+          <span id="nameCount">0 / 8</span>
+        </div>
+        <div class="quick-names" aria-label="推荐名字">
+          <button data-name="林舟">林舟</button>
+          <button data-name="南星">南星</button>
+          <button data-name="江雾">江雾</button>
+        </div>
+        <div class="gender-section">
+          <div class="gender-label-row">
+            <label>选择主角形象</label>
+            <span>不会限制任何攻略路线</span>
+          </div>
+          <div id="genderPicker" class="gender-picker" role="radiogroup" aria-label="选择主角性别">
+            <button class="gender-card" data-gender="female" role="radio" aria-checked="false">
+              <span class="gender-art" data-gender-art="female"></span>
+              <strong>女生</strong><small>柔粉针织外套 · 长发</small>
+            </button>
+            <button class="gender-card" data-gender="male" role="radio" aria-checked="false">
+              <span class="gender-art" data-gender-art="male"></span>
+              <strong>男生</strong><small>浅蓝休闲外套 · 短发</small>
+            </button>
+          </div>
+        </div>
+        <button id="confirmNameBtn" class="button button-primary button-wide" disabled>选好形象，前往面试</button>
+        <p class="fine-print">姓名和形象只会保存在当前浏览器中，之后可以重新开始修改。</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen screen">
+      <div id="background" class="background bg-campus-dusk" aria-hidden="true">
+        <div id="sceneDecor" class="scene-decor"></div>
+        <div class="background-vignette"></div>
+        <div class="background-grain"></div>
+      </div>
+
+      <header class="game-topbar">
+        <div class="chapter-mark">
+          <span id="chapterKicker">序章</span>
+          <strong id="chapterTitle">山城新雨</strong>
+        </div>
+        <div class="top-actions">
+          <button class="top-button" data-action="save" title="保存游戏">▣<span>存档</span></button>
+          <button class="top-button" data-action="load" title="读取游戏">↻<span>读档</span></button>
+          <button id="musicToggle" class="top-button" data-action="music" title="关闭音乐" aria-pressed="true">♪<span>音乐</span></button>
+          <button class="top-button" data-action="settings" title="设置">⚙<span>设置</span></button>
+          <button class="top-button" data-action="fullscreen" title="全屏">⛶<span>全屏</span></button>
+        </div>
+      </header>
+
+      <div id="stage" class="stage" aria-label="角色舞台"></div>
+      <div id="affectionToast" class="affection-toast" role="status"></div>
+
+      <div id="routeHub" class="route-hub" hidden>
+        <button class="button button-primary route-title-back" data-action="title">← 返回标题</button>
+        <div class="route-hub-head">
+          <div>
+            <p class="eyebrow">AFTER THE RAIN</p>
+            <h2>雨幕里，你最先想起谁？</h2>
+            <p>每次选择一名成员进入个人支线，不需要全部完成；之后可以从人物图鉴体验其他路线。</p>
+          </div>
+          <span class="route-count">16 ROUTES</span>
+        </div>
+        <div id="routeGrid" class="route-grid"></div>
+      </div>
+
+      <section id="dialogueArea" class="dialogue-area">
+        <div id="choicePanel" class="choice-panel" hidden></div>
+        <div id="dialogueBox" class="dialogue-box" tabindex="0" role="button" aria-label="推进对话">
+          <div id="playerPortrait" class="player-portrait" hidden aria-hidden="true"></div>
+          <div class="speaker-row">
+            <span id="speakerName" class="speaker-name">旁白</span>
+            <span id="speakerRole" class="speaker-role"></span>
+            <span id="thoughtBadge" class="thought-badge" hidden>心声</span>
+          </div>
+          <p id="dialogueText" class="dialogue-text"></p>
+          <span id="continueMark" class="continue-mark">⌄</span>
+        </div>
+        <div class="dialogue-controls">
+          <button data-action="log">回看</button>
+          <button data-action="auto">自动</button>
+          <button data-action="skip">快进</button>
+          <button data-action="hide">隐藏界面</button>
+        </div>
+      </section>
+
+      <button id="restoreUiBtn" class="restore-ui" hidden>显示界面</button>
+    </section>
+
+    <div id="modalLayer" class="modal-layer" hidden>
+      <section class="modal glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal-head">
+          <div>
+            <p id="modalKicker" class="eyebrow">MENU</p>
+            <h2 id="modalTitle">菜单</h2>
+          </div>
+          <button id="modalClose" class="icon-button" aria-label="关闭">×</button>
+        </header>
+        <div id="modalContent" class="modal-content"></div>
+      </section>
+      </div>
+    </main>
+
+    <audio id="bgmAudio" loop preload="metadata"></audio>
+
+    <noscript>这个故事需要 JavaScript 才能运行。</noscript>
+    <script src="data.js?v=8"></script>
+    <script src="app.js?v=8"></script>
+</body>
+
+</html>
